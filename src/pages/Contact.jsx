@@ -158,7 +158,7 @@ const Contact = () => {
                 </div>
                 <div className="flex justify-between items-center pb-1">
                   <span className="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Account (Reference)</span>
-                  <span className="text-primary font-bold text-[13px]">7853480</span>
+                  <span className="text-primary font-bold text-[13px]">7553460</span>
                 </div>
               </div>
             </div>

@@ -1,36 +1,41 @@
+import { useState } from 'react';
 import { Outlet, Link, NavLink } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, Menu, X } from 'lucide-react';
 
 const Layout = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const navItems = [
+    { name: 'Home', path: '/' },
+    { name: 'Training', path: '/training-programs' },
+    { name: 'Counseling', path: '/services' },
+    { name: 'About Us', path: '/about' },
+    { name: 'Contact', path: '/contact' },
+  ];
+
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="bg-surface shadow-sm sticky top-0 z-50">
+      <header className="bg-surface/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <div className="shrink-0 flex items-center">
-              <Link to="/" className="font-serif text-2xl font-bold text-primary tracking-wide">
+              <Link to="/" className="font-serif text-2xl font-bold text-primary tracking-wide hover:opacity-90 transition-opacity">
                 Timamu Centre
               </Link>
             </div>
             
-            {/* Navigation */}
+            {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
-              {[
-                { name: 'Home', path: '/' },
-                { name: 'Training', path: '/training-programs' },
-                { name: 'Counseling', path: '/services' },
-                { name: 'About Us', path: '/about' },
-                { name: 'Contact', path: '/contact' },
-              ].map((item) => (
+              {navItems.map((item) => (
                 <NavLink
                   key={item.name}
                   to={item.path}
                   className={({ isActive }) =>
-                    `font-serif text-[17px] pb-1 transition-colors ${
+                    `font-serif text-[17px] pb-1 transition-all duration-300 ${
                       isActive
                         ? 'text-primary border-b-2 border-accent'
-                        : 'text-slate-500 hover:text-primary'
+                        : 'text-slate-500 hover:text-primary hover:-translate-y-0.5'
                     }`
                   }
                 >
@@ -39,12 +44,60 @@ const Layout = () => {
               ))}
             </nav>
 
-            <div className="shrink-0 flex items-center">
-              <Link to="/contact" className="bg-primary text-surface px-6 py-2.5 rounded font-medium hover:bg-primary/90 transition-colors shadow-sm">
+            {/* Desktop CTA */}
+            <div className="hidden md:flex shrink-0 items-center">
+              <Link to="/contact" className="bg-primary text-surface px-6 py-2.5 rounded font-medium hover:bg-primary/90 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
                 Book Session
               </Link>
             </div>
+
+            {/* Mobile Menu Toggle Button */}
+            <div className="flex md:hidden items-center">
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="text-primary hover:text-accent transition-colors p-2 rounded focus:outline-none focus:ring-2 focus:ring-accent"
+                aria-label="Toggle menu"
+                aria-expanded={isMobileMenuOpen}
+              >
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
+        </div>
+
+        {/* Mobile Navigation Dropdown */}
+        <div 
+          className={`md:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 shadow-xl overflow-hidden transition-all duration-300 ease-in-out ${
+            isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <nav className="flex flex-col px-4 pt-2 pb-6 space-y-2">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.path}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  `font-serif text-lg py-3 px-4 rounded transition-colors ${
+                    isActive
+                      ? 'bg-primary/5 text-primary font-bold border-l-4 border-accent'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-primary'
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))}
+            <div className="pt-4 px-4">
+              <Link
+                to="/contact"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-center bg-primary text-surface px-6 py-3 rounded font-medium hover:bg-primary/90 transition-colors shadow-sm"
+              >
+                Book Session
+              </Link>
+            </div>
+          </nav>
         </div>
       </header>
 
