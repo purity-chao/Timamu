@@ -100,11 +100,15 @@ const TrainingPrograms = () => {
                     <span>Admin Charges</span>
                     <span>5,000</span>
                   </div>
-                  <div className="flex justify-between text-primary font-bold py-3 bg-[#F8FAFA] px-4 -mx-4 rounded-sm">
+                  <div className="flex justify-between text-primary font-bold py-3 bg-[#F8FAFA] px-4 -mx-4 rounded-sm mb-8">
                     <span>Total Per Quarter</span>
                     <span>52,500</span>
                   </div>
                 </div>
+
+                <Link to="/contact?tab=certificate" className="mt-auto block w-full text-center bg-primary text-white py-4 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-sm">
+                  Register for Certificate
+                </Link>
               </div>
             </div>
 
@@ -163,11 +167,15 @@ const TrainingPrograms = () => {
                     <span>Practicum Superv.</span>
                     <span>5,000</span>
                   </div>
-                  <div className="flex justify-between text-primary font-bold py-3 bg-[#F8FAFA] px-4 -mx-4 rounded-sm">
+                  <div className="flex justify-between text-primary font-bold py-3 bg-[#F8FAFA] px-4 -mx-4 rounded-sm mb-8">
                     <span>Total Per Semester</span>
                     <span>39,000</span>
                   </div>
                 </div>
+
+                <Link to="/contact?tab=diploma" className="mt-auto block w-full text-center bg-accent text-primary py-4 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-accent/90 transition-all shadow-sm">
+                  Apply for Diploma
+                </Link>
               </div>
             </div>
 
@@ -224,10 +232,10 @@ const TrainingPrograms = () => {
             </div>
 
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/contact" className="bg-accent text-primary px-8 py-3 rounded-sm text-[13px] font-bold hover:bg-accent/90 transition-colors shadow-md">
+              <Link to="/contact?tab=certificate" className="bg-accent text-primary px-8 py-3 rounded-sm text-[13px] font-bold hover:bg-accent/90 transition-colors shadow-md">
                 Apply for Certificate
               </Link>
-              <Link to="/contact" className="bg-white text-primary px-8 py-3 rounded-sm text-[13px] font-bold hover:bg-gray-50 transition-colors shadow-md">
+              <Link to="/contact?tab=diploma" className="bg-white text-primary px-8 py-3 rounded-sm text-[13px] font-bold hover:bg-gray-50 transition-colors shadow-md">
                 Apply for Diploma
               </Link>
             </div>

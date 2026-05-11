@@ -46,7 +46,7 @@ const Layout = () => {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex shrink-0 items-center">
-              <Link to="/contact" className="bg-primary text-surface px-6 py-2.5 rounded font-medium hover:bg-primary/90 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
+              <Link to="/contact?tab=booking" className="bg-primary text-surface px-6 py-2.5 rounded font-medium hover:bg-primary/90 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
                 Book Session
               </Link>
             </div>
@@ -90,7 +90,7 @@ const Layout = () => {
             ))}
             <div className="pt-4 px-4">
               <Link
-                to="/contact"
+                to="/contact?tab=booking"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block w-full text-center bg-primary text-surface px-6 py-3 rounded font-medium hover:bg-primary/90 transition-colors shadow-sm"
               >

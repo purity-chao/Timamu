@@ -1,6 +1,28 @@
-import { MapPin, Phone, Mail, Calendar, UserCheck, GraduationCap, Award, Building2, CreditCard, ShieldCheck } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { MapPin, Phone, Mail, Calendar, UserCheck, GraduationCap, Award, Building2, CreditCard, ShieldCheck, MessageSquare } from 'lucide-react';
+import ContactForm from '../components/ContactForm';
+import BookingForm from '../components/BookingForm';
+import RegistrationForm from '../components/RegistrationForm';
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState('contact');
+
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam && ['contact', 'booking', 'certificate', 'diploma'].includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [searchParams]);
+
+  const tabs = [
+    { id: 'contact', label: 'General Inquiry', icon: MessageSquare, description: 'Ask us anything about our services' },
+    { id: 'booking', label: 'Book Session', icon: Calendar, description: 'Schedule a therapy or consultation session' },
+    { id: 'certificate', label: 'Certificate Reg', icon: GraduationCap, description: 'Register for our certificate programs' },
+    { id: 'diploma', label: 'Diploma Reg', icon: Award, description: 'Apply for advanced diploma studies' },
+  ];
+
   return (
     <div className="flex flex-col w-full bg-[#FAF9F6]">
       {/* 1. Header Section */}
@@ -9,7 +31,7 @@ const Contact = () => {
           Contact & Registration
         </h1>
         <p className="text-gray-600 text-[14px] leading-relaxed max-w-2xl mx-auto">
-          We provide a safe harbor for your professional growth and mental well-being. Our dedicated team is here to guide you through registration and clinical support with compassionate authority.
+          We provide a safe harbor for your professional growth and mental well-being. Select the form below that best fits your needs.
         </p>
       </section>
 
@@ -17,11 +39,11 @@ const Contact = () => {
       <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
           
-          {/* Left Column: Get in Touch */}
-          <div className="flex-1 space-y-6">
+          {/* Left Column: Contact Information */}
+          <div className="lg:w-1/3 space-y-6">
             <div className="flex items-center gap-2 mb-8">
               <MapPin className="w-5 h-5 text-accent" strokeWidth={2} />
-              <h2 className="text-lg font-serif text-primary font-bold">Get in Touch</h2>
+              <h2 className="text-lg font-serif text-primary font-bold">Contact Information</h2>
             </div>
             
             {/* Phone Card */}
@@ -58,54 +80,58 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right Column: Registration & Booking */}
-          <div className="flex-[1.5] space-y-6">
+          {/* Right Column: Dynamic Form Center */}
+          <div className="lg:w-2/3">
             <div className="flex items-center gap-2 mb-8">
               <UserCheck className="w-5 h-5 text-accent" strokeWidth={2} />
-              <h2 className="text-lg font-serif text-primary font-bold">Registration & Booking</h2>
+              <h2 className="text-lg font-serif text-primary font-bold">Interactive Forms</h2>
             </div>
 
-            {/* Therapy Sessions Card */}
-            <div className="bg-primary rounded-sm shadow-md flex overflow-hidden h-[240px]">
-              <div className="flex-1 p-8 md:p-10 flex flex-col justify-center">
-                <h3 className="text-white font-serif text-xl mb-4">Therapy Sessions</h3>
-                <p className="text-white/80 text-[13px] leading-relaxed mb-8 max-w-sm">
-                  Book a confidential one-on-one counseling session with our accredited professionals.
-                </p>
-                <a href="mailto:timamutrainingcounselingcentre@gmail.com?subject=Booking a Therapy Session" className="inline-block bg-accent text-primary px-6 py-2.5 rounded-sm text-sm font-bold w-fit hover:bg-accent/90 transition-colors shadow-sm text-center">
-                  Book a Session
-                </a>
-              </div>
-              <div className="hidden md:block w-2/5 relative">
-                <img src="/images/therapy_room.png" alt="Therapy Room" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/50 to-transparent"></div>
-              </div>
+            {/* Tab Navigation */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex flex-col items-center justify-center p-4 rounded-sm border transition-all duration-300 ${
+                    activeTab === tab.id
+                      ? 'bg-primary border-primary shadow-md'
+                      : 'bg-white border-gray-200 hover:border-accent group'
+                  }`}
+                >
+                  <tab.icon 
+                    className={`w-6 h-6 mb-2 ${
+                      activeTab === tab.id ? 'text-accent' : 'text-gray-400 group-hover:text-accent'
+                    }`} 
+                    strokeWidth={1.5} 
+                  />
+                  <span 
+                    className={`text-[11px] font-bold uppercase tracking-widest text-center ${
+                      activeTab === tab.id ? 'text-white' : 'text-gray-500 group-hover:text-primary'
+                    }`}
+                  >
+                    {tab.label}
+                  </span>
+                </button>
+              ))}
             </div>
 
-            {/* Programs Split Cards */}
-            <div className="grid sm:grid-cols-2 gap-6">
-              {/* Certificate */}
-              <div className="bg-white border border-gray-200 p-8 rounded-sm shadow-sm flex flex-col h-full">
-                <GraduationCap className="w-6 h-6 text-accent mb-4" strokeWidth={1.5} />
-                <h3 className="text-primary font-serif font-bold text-lg mb-3">Certificate Program</h3>
-                <p className="text-gray-600 text-[13px] leading-relaxed flex-grow mb-8">
-                  Foundation in Psychological Counseling for aspiring practitioners.
+            {/* Form Container with transition effect area */}
+            <div className="bg-white border border-gray-200 rounded-sm shadow-sm overflow-hidden min-h-[500px]">
+              <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <h3 className="text-primary font-serif font-bold italic">
+                  {tabs.find(t => t.id === activeTab)?.label}
+                </h3>
+                <p className="text-gray-500 text-[11px] mt-1 italic">
+                  {tabs.find(t => t.id === activeTab)?.description}
                 </p>
-                <a href="mailto:timamutrainingcounselingcentre@gmail.com?subject=Registration for Certificate Program" className="inline-block w-full border border-primary text-primary px-4 py-2.5 rounded-sm text-xs font-bold hover:bg-gray-50 transition-colors text-center">
-                  Register for Certificate
-                </a>
               </div>
               
-              {/* Diploma */}
-              <div className="bg-white border border-gray-200 p-8 rounded-sm shadow-sm flex flex-col h-full">
-                <Award className="w-6 h-6 text-accent mb-4" strokeWidth={1.5} />
-                <h3 className="text-primary font-serif font-bold text-lg mb-3">Diploma Program</h3>
-                <p className="text-gray-600 text-[13px] leading-relaxed flex-grow mb-8">
-                  Advanced training for professional clinical psychologist accreditation.
-                </p>
-                <a href="mailto:timamutrainingcounselingcentre@gmail.com?subject=Registration for Diploma Program" className="inline-block w-full border border-primary text-primary px-4 py-2.5 rounded-sm text-xs font-bold hover:bg-gray-50 transition-colors text-center">
-                  Register for Diploma
-                </a>
+              <div className="p-6 md:p-8">
+                {activeTab === 'contact' && <ContactForm />}
+                {activeTab === 'booking' && <BookingForm />}
+                {activeTab === 'certificate' && <RegistrationForm programType="certificate" />}
+                {activeTab === 'diploma' && <RegistrationForm programType="diploma" />}
               </div>
             </div>
 

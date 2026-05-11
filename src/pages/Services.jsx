@@ -31,7 +31,7 @@ const Services = () => {
               Our team of clinical experts offers specialized counseling services tailored to your unique needs. We provide a safe, confidential space for healing and growth.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Link to="/contact" className="inline-block bg-primary text-white px-8 py-3 rounded text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
+              <Link to="/contact?tab=booking" className="inline-block bg-primary text-white px-8 py-3 rounded text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
                 Book a Session
               </Link>
               <Link to="/about" className="inline-block bg-transparent text-accent border border-accent px-8 py-3 rounded text-sm font-medium hover:bg-accent/5 transition-colors flex items-center gap-2">
@@ -113,7 +113,7 @@ const Services = () => {
                     <Link to="/contact" className="inline-block flex-1 md:flex-none px-6 py-2.5 border border-gray-200 text-gray-700 text-xs font-bold rounded-sm hover:bg-gray-50 transition-colors text-center">
                       Learn More
                     </Link>
-                    <Link to="/contact" className="inline-block flex-1 md:flex-none px-6 py-2.5 bg-primary text-white text-xs font-bold rounded-sm hover:bg-primary/90 transition-colors shadow-sm text-center">
+                    <Link to="/contact?tab=booking" className="inline-block flex-1 md:flex-none px-6 py-2.5 bg-primary text-white text-xs font-bold rounded-sm hover:bg-primary/90 transition-colors shadow-sm text-center">
                       Book Now
                     </Link>
                   </div>
@@ -184,7 +184,7 @@ const Services = () => {
           <p className="text-gray-700 text-[16px] mb-12 max-w-xl mx-auto leading-relaxed font-medium">
             Reach out to our care coordinators to schedule an intake session. We are here to support you in finding the right therapist for your path.
           </p>
-          <Link to="/contact" className="inline-block bg-accent text-primary px-10 py-4 rounded text-[15px] font-bold tracking-wide hover:bg-accent/90 transition-all shadow-xl flex items-center gap-2 hover:scale-105">
+          <Link to="/contact?tab=booking" className="inline-block bg-accent text-primary px-10 py-4 rounded text-[15px] font-bold tracking-wide hover:bg-accent/90 transition-all shadow-xl flex items-center gap-2 hover:scale-105">
             Request an Appointment <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>

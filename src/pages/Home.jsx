@@ -20,7 +20,7 @@ const Home = () => {
               <Link to="/training-programs" className="bg-primary text-white px-8 py-3 rounded text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
                 Explore Courses
               </Link>
-              <Link to="/contact" className="bg-transparent text-accent border border-accent px-8 py-3 rounded text-sm font-medium hover:bg-accent/5 transition-colors">
+              <Link to="/contact?tab=booking" className="bg-transparent text-accent border border-accent px-8 py-3 rounded text-sm font-medium hover:bg-accent/5 transition-colors">
                 Book a Session
               </Link>
             </div>
