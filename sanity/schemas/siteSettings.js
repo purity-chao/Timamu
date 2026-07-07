@@ -25,7 +25,7 @@ export default {
       name: 'adminEmail',
       title: 'Admin Email (for notifications)',
       type: 'string',
-      initialValue: 'chaopurity104@gmail.com'
+      initialValue: 'lawrianmseri.m@gmail.com'
     },
     {
       name: 'phoneNumbers',
@@ -112,3 +112,4 @@ export default {
     }
   ]
 }
+

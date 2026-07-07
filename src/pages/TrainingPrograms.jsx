@@ -27,11 +27,11 @@ const TrainingPrograms = () => {
           {/* Hero Image */}
           <div className="flex-1 relative w-full mt-10 lg:mt-0 px-4 md:px-0">
             <div className="relative rounded-sm bg-primary p-2 shadow-2xl">
-              <img src="/images/training_hero.png" alt="Counseling Training" className="w-full h-auto rounded-sm object-cover" style={{ aspectRatio: '4/3' }} />
+              <img src="/images/training_hero.jpg" alt="Counseling Training" className="w-full h-auto rounded-sm object-cover" style={{ aspectRatio: '4/3' }} />
             </div>
             {/* White Info Box Overlap */}
             <div className="absolute -bottom-6 -left-2 bg-white p-6 rounded-sm shadow-xl max-w-[220px] z-10 border border-gray-100">
-              <h3 className="font-serif text-accent text-xl font-bold italic mb-2">KIPC<br/>Excellence</h3>
+              <h3 className="font-serif text-accent text-xl font-bold italic mb-2">KIPC<br />Excellence</h3>
               <p className="text-gray-600 text-[11px] leading-relaxed">Accredited curriculum ensuring global standards in psychological therapy.</p>
             </div>
           </div>
@@ -48,7 +48,7 @@ const TrainingPrograms = () => {
               Our programs are structured to offer a progressive learning journey, from foundational principles to advanced clinical application, ensuring every graduate is practice-ready.
             </p>
           </div>
-          
+
           <div className="grid lg:grid-cols-2 gap-10">
             {/* Card 1: Certificate */}
             <div className="bg-white p-10 rounded-sm shadow-sm border border-gray-100 flex flex-col h-full">
@@ -58,7 +58,7 @@ const TrainingPrograms = () => {
                 </span>
                 <GraduationCap className="text-accent w-6 h-6 shrink-0 ml-4" />
               </div>
-              
+
               <h3 className="text-2xl font-serif text-primary mb-4 pr-8">Certificate in Psychological Counseling</h3>
               <p className="text-gray-600 text-[13px] leading-relaxed mb-8 flex-grow">
                 The foundational gateway for aspiring mental health professionals. This program provides the core theoretical frameworks and introductory skills required for effective counseling.
@@ -125,7 +125,7 @@ const TrainingPrograms = () => {
                 </div>
                 <Award className="text-accent w-6 h-6 shrink-0 ml-4" />
               </div>
-              
+
               <h3 className="text-2xl font-serif text-primary mb-4 pr-8">Diploma in Psychological Counseling</h3>
               <p className="text-gray-600 text-[13px] leading-relaxed mb-8 flex-grow">
                 An advanced clinical training program designed for deep professional competence. This TVET-aligned curriculum prepares students for specialized clinical practice.
@@ -206,7 +206,7 @@ const TrainingPrograms = () => {
         <div className="max-w-7xl mx-auto bg-primary rounded-lg overflow-hidden relative shadow-xl">
           {/* Subtle overlay pattern/gradient */}
           <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
-          
+
           <div className="relative p-12 md:p-16 text-center text-white flex flex-col items-center">
             <h2 className="text-3xl md:text-4xl font-serif mb-4">Begin Your Journey Today</h2>
             <p className="text-white/80 text-[14px] max-w-2xl mb-16 leading-relaxed">

@@ -42,7 +42,7 @@ const Services = () => {
           {/* Hero Image */}
           <div className="flex-1 relative w-full mt-10 lg:mt-0 pl-0 md:pl-8">
             <div className="relative rounded-sm shadow-2xl bg-white p-2">
-              <img src="/images/services_hero.png" alt="Clinical Therapist" className="w-full h-auto rounded-sm object-cover" style={{ aspectRatio: '4/3' }} />
+              <img src="/images/services_hero.jpg" alt="Clinical Therapist" className="w-full h-auto rounded-sm object-cover" style={{ aspectRatio: '4/3' }} />
             </div>
             {/* Badge Overlap */}
             <div className="absolute -bottom-6 left-0 md:left-4 bg-white p-6 rounded-sm shadow-xl max-w-[260px] z-10 border border-gray-100 flex items-start gap-4">
@@ -174,7 +174,7 @@ const Services = () => {
       {/* 5. Final CTA with Background Image */}
       <section className="relative py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-white">
         <div className="absolute inset-0">
-          <img src="/images/cta_bg.png" alt="Background" className="w-full h-full object-cover opacity-20" />
+          <img src="/images/cta_bg.jpg" alt="Background" className="w-full h-full object-cover opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-white/20"></div>
         </div>
         

@@ -27,11 +27,11 @@ const Home = () => {
           </div>
           {/* Hero Image */}
           <div className="flex-1 relative w-full mt-10 lg:mt-0">
-            <img src="/images/hero.png" alt="Counseling Session" className="w-full h-auto rounded shadow-2xl object-cover" style={{ aspectRatio: '4/3' }} />
+            <img src="/images/hero.jpg" alt="Counseling Session" className="w-full h-auto rounded shadow-2xl object-cover" style={{ aspectRatio: '4/3' }} />
             {/* Badge */}
             <div className="absolute -bottom-6 -left-6 bg-accent p-6 rounded-sm shadow-xl max-w-[160px] z-10">
-              <p className="text-primary font-bold text-3xl">15+</p>
-              <p className="text-primary text-[10px] font-bold tracking-widest leading-tight mt-1">YEARS OF CLINICAL IMPACT</p>
+              <p className="text-primary text-[10px] font-bold tracking-widest leading-tight mt-1"> DEDICATED TO</p>
+              <p className="text-primary text-[10px] font-bold tracking-widest leading-tight mt-1">CLINICAL IMPACT</p>
             </div>
           </div>
         </div>
@@ -44,7 +44,7 @@ const Home = () => {
             <h2 className="text-3xl md:text-4xl font-serif text-primary mb-3">Your Partners in Mental Wellness</h2>
             <p className="text-accent font-medium italic text-sm">"Fly Higher, Shine Brighter"</p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-10 rounded-sm shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
               <Briefcase className="text-primary w-7 h-7 mb-6" strokeWidth={1.5} />
@@ -90,10 +90,10 @@ const Home = () => {
               <img src="/images/diploma.png" alt="Diploma in Psychological Counseling" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" />
               <div className="absolute inset-0 bg-primary/70 mix-blend-multiply"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e2a35] via-primary/50 to-transparent"></div>
-              
+
               <div className="absolute inset-0 p-10 flex flex-col justify-end">
                 <span className="bg-surface text-primary text-[10px] font-bold uppercase tracking-widest py-1.5 px-3 mb-5 w-fit rounded-sm shadow-sm">KIPC Accredited</span>
-                <h3 className="text-white text-3xl md:text-4xl font-serif mb-4 leading-tight">Diploma in Psychological<br/>Counseling</h3>
+                <h3 className="text-white text-3xl md:text-4xl font-serif mb-4 leading-tight">Diploma in Psychological<br />Counseling</h3>
                 <p className="text-white/80 text-sm max-w-md mb-8 leading-relaxed font-light">
                   A comprehensive two-year program designed for aspiring therapists seeking deep clinical foundations.
                 </p>
@@ -105,11 +105,11 @@ const Home = () => {
 
             {/* Card 2 */}
             <div className="relative rounded-sm overflow-hidden group h-[400px]">
-              <img src="/images/certificate.png" alt="Certificate in Counseling" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" />
+              <img src="/images/certificate.jpg" alt="Certificate in Counseling" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" />
               {/* Olive/gold tint for the second card based on the design */}
               <div className="absolute inset-0 bg-[#5c603a]/70 mix-blend-multiply"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#2a301a] via-black/40 to-transparent"></div>
-              
+
               <div className="absolute inset-0 p-10 flex flex-col justify-end">
                 <span className="bg-primary text-white text-[10px] font-bold uppercase tracking-widest py-1.5 px-3 mb-5 w-fit rounded-sm shadow-sm">Professional Fast-Track</span>
                 <h3 className="text-white text-3xl md:text-4xl font-serif mb-4 leading-tight">Certificate in Counseling</h3>
@@ -136,7 +136,7 @@ const Home = () => {
               <h4 className="text-[11px] font-bold text-primary tracking-widest uppercase mb-3">Marital Therapy</h4>
               <p className="text-gray-500 text-xs leading-relaxed max-w-[200px]">Restoring communication and intimacy within partnerships.</p>
             </div>
-            
+
             <div className="flex flex-col items-center text-center">
               <div className="w-14 h-14 bg-[#E5E9EA] rounded-sm flex items-center justify-center mb-6">
                 <Shield className="text-primary w-6 h-6" strokeWidth={1.5} />

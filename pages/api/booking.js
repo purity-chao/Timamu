@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'chaopurity104@gmail.com',
+      to: 'lawrianmseri.m@gmail.com',
       subject: `New Therapy Session Booking Request`,
       html: emailHtml
     });

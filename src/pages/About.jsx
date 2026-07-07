@@ -8,10 +8,10 @@ const About = () => {
       <section className="relative py-24 px-4 sm:px-6 lg:px-8 min-h-[500px] flex items-center">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <img src="/images/about_hero_bg.png" alt="Horizon" className="w-full h-full object-cover opacity-60" />
+          <img src="/images/about_hero_bg.jpg" alt="Horizon" className="w-full h-full object-cover opacity-60" />
           <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
         </div>
-        
+
         <div className="relative z-10 max-w-7xl mx-auto w-full">
           <div className="max-w-2xl">
             <span className="bg-[#F6EED8] text-[#8C6D1F] text-[10px] font-bold uppercase tracking-widest py-1.5 px-3 rounded-sm mb-4 inline-block">
@@ -42,12 +42,12 @@ const About = () => {
           {/* Left: Image Box */}
           <div className="flex-1 relative w-full px-4 md:px-0">
             <div className="bg-primary p-6 md:p-8 rounded-sm shadow-xl relative">
-              <img src="/images/about_philosophy.png" alt="Our Philosophy" className="w-full h-auto rounded-sm object-cover shadow-inner" style={{ aspectRatio: '4/3' }} />
+              <img src="/images/about_philosophy.jpg" alt="Our Philosophy" className="w-full h-auto rounded-sm object-cover shadow-inner" style={{ aspectRatio: '4/3' }} />
             </div>
             {/* Badge Overlap */}
             <div className="absolute -bottom-8 right-0 md:-right-8 bg-white p-6 md:px-10 md:py-8 rounded-sm shadow-xl max-w-[280px] z-10 border border-gray-100">
               <h3 className="font-serif text-primary text-xl font-bold italic leading-snug">
-                "Sane, Firm,<br/>Stable, and Strong."
+                "Sane, Firm,<br />Stable, and Strong."
               </h3>
             </div>
           </div>
@@ -94,7 +94,7 @@ const About = () => {
             <h2 className="text-3xl font-serif text-primary mb-4">The Three Pillars</h2>
             <div className="w-12 h-0.5 bg-accent mb-6"></div>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-10 rounded-sm shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow group">
               <Briefcase className="text-primary w-7 h-7 mb-6" strokeWidth={1.5} />
@@ -106,7 +106,7 @@ const About = () => {
                 Learn More &rarr;
               </Link>
             </div>
-            
+
             <div className="bg-white p-10 rounded-sm shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow group">
               <GraduationCap className="text-primary w-7 h-7 mb-6" strokeWidth={1.5} />
               <h3 className="text-[11px] font-bold text-primary uppercase tracking-widest mb-3">The College</h3>
@@ -117,7 +117,7 @@ const About = () => {
                 Learn More &rarr;
               </Link>
             </div>
-            
+
             <div className="bg-white p-10 rounded-sm shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow group">
               <Target className="text-primary w-7 h-7 mb-6" strokeWidth={1.5} />
               <h3 className="text-[11px] font-bold text-primary uppercase tracking-widest mb-3">Consultancy</h3>
@@ -134,7 +134,7 @@ const About = () => {
 
       {/* 4. Strategic Partnership */}
       <section className="bg-primary py-24 px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden">
-         {/* Subtle overlay pattern */}
+        {/* Subtle overlay pattern */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
         <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
           <div className="flex-1 space-y-8">
@@ -152,7 +152,7 @@ const About = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="flex-1 pl-0 md:pl-8 border-l-0 md:border-l-2 border-accent">
             <blockquote className="text-lg md:text-xl font-serif leading-relaxed italic text-white/90">
               "Timamu's partnership with KIPC is a testament to their dedication to providing the highest quality of psychological care and education. A true model for the region."
@@ -166,11 +166,11 @@ const About = () => {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
           <div className="flex-1 order-2 md:order-1 space-y-6">
             <p className="text-accent font-bold tracking-widest text-[10px] uppercase mb-2">Leadership Profile</p>
-            <h2 className="text-3xl font-serif text-primary mb-4">Lawrian Mseri<br/>Mental Health Services</h2>
+            <h2 className="text-3xl font-serif text-primary mb-4">Lawrian Mseri<br />Mental Health Services</h2>
             <p className="text-gray-600 text-[14px] leading-relaxed max-w-md mb-8">
               With a deep-rooted passion for community mental wellness, Lawrian has dedicated his career to building frameworks that offer accessible, empathetic, and effective clinical interventions.
             </p>
-            
+
             <ul className="space-y-4 mb-10">
               <li className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
@@ -182,7 +182,7 @@ const About = () => {
               </li>
               <li className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-gray-700 text-sm font-medium">15+ Years of Mental Health Experience</span>
+                <span className="text-gray-700 text-sm font-medium">Committed to Mental Health Excellence</span>
               </li>
             </ul>
 
@@ -190,10 +190,10 @@ const About = () => {
               Contact Lawrian Mseri
             </Link>
           </div>
-          
+
           <div className="flex-1 order-1 md:order-2 w-full max-w-md mx-auto">
             <div className="relative p-4 bg-white shadow-xl rounded-sm">
-              <img src="/images/founder_portrait.png" alt="Lawrian Mseri" className="w-full h-auto aspect-square object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-700" />
+              <img src="/images/founder_portrait.jpg" alt="Lawrian Mseri" className="w-full h-auto aspect-square object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-700" />
             </div>
           </div>
         </div>

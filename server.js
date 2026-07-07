@@ -58,7 +58,7 @@ app.post('/api/contact', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'chaopurity104@gmail.com',
+      to: 'lawrianmseri.m@gmail.com',
       subject: `New Contact Inquiry: ${subject || 'General Inquiry'}`,
       html: emailHtml
     });
@@ -135,7 +135,7 @@ app.post('/api/booking', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'chaopurity104@gmail.com',
+      to: 'lawrianmseri.m@gmail.com',
       subject: `New Therapy Session Booking Request`,
       html: emailHtml
     });
@@ -228,7 +228,7 @@ app.post('/api/register/certificate', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'chaopurity104@gmail.com',
+      to: 'lawrianmseri.m@gmail.com',
       subject: `New Certificate Program Registration`,
       html: emailHtml
     });
@@ -326,7 +326,7 @@ app.post('/api/register/diploma', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'chaopurity104@gmail.com',
+      to: 'lawrianmseri.m@gmail.com',
       subject: `New Diploma Program Registration`,
       html: emailHtml
     });
@@ -424,11 +424,13 @@ app.get('*', (req, res) => {
   res.sendFile(join(distPath, 'index.html'));
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`🚀 Timamu Backend Server running on port ${PORT}`);
-  console.log(`📧 Email notifications enabled`);
-  console.log(`📊 Admin dashboard available at http://localhost:${PORT}/admin`);
-});
+// Start server locally (Vercel manages the server in production)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Timamu Backend Server running on port ${PORT}`);
+    console.log(`📧 Email notifications enabled`);
+    console.log(`📊 Admin dashboard available at http://localhost:${PORT}/admin`);
+  });
+}
 
 export default app;
