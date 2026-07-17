@@ -9,6 +9,7 @@ const Layout = () => {
     { name: 'Home', path: '/' },
     { name: 'Training', path: '/training-programs' },
     { name: 'Counseling', path: '/services' },
+    { name: 'Gallery', path: '/gallery' },
     { name: 'About Us', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];

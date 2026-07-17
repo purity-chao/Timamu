@@ -100,3 +100,7 @@ temp/
 *.sln
 *.sw?
 .env.local
+
+# Protect user uploaded gallery images
+public/images/gallery/*
+!public/images/gallery/.gitkeep

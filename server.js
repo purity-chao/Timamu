@@ -3,8 +3,11 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import multer from 'multer';
+import jwt from 'jsonwebtoken';
 import { sendEmail } from './lib/email.js';
 import { saveSubmission, getSubmissions, updateSubmission, deleteSubmission } from './lib/storage.js';
+import { getGalleryImages, deleteGalleryImage } from './lib/gallery.js';
 
 // Load environment variables
 dotenv.config();
@@ -14,16 +17,101 @@ console.log('Environment Variables Check:');
 console.log('- GMAIL_USER:', process.env.GMAIL_USER ? 'Set' : 'Missing');
 console.log('- GMAIL_APP_PASSWORD:', process.env.GMAIL_APP_PASSWORD ? 'Set' : 'Missing');
 
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3003;
 
+// JWT Secret and Admin Password
+const JWT_SECRET = process.env.JWT_SECRET || 'timamu-super-secret-key-1234';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+
+// Configure Multer for image uploads
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, join(__dirname, 'public', 'images', 'gallery'));
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    cb(null, 'img-' + uniqueSuffix + '-' + file.originalname.replace(/\s+/g, '-'));
+  }
+});
+
+const upload = multer({ 
+  storage: storage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Not an image! Please upload an image.'), false);
+    }
+  }
+});
+
+// Auth Middleware
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+  
+  if (!token) return res.status(401).json({ message: 'Access denied. No token provided.' });
+  
+  jwt.verify(token, JWT_SECRET, (err, user) => {
+    if (err) return res.status(403).json({ message: 'Invalid token.' });
+    req.user = user;
+    next();
+  });
+};
+
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Auth routes
+app.post('/api/auth/login', (req, res) => {
+  const { password } = req.body;
+  if (password === ADMIN_PASSWORD) {
+    const token = jwt.sign({ role: 'admin' }, JWT_SECRET, { expiresIn: '24h' });
+    res.json({ token });
+  } else {
+    res.status(401).json({ message: 'Invalid password' });
+  }
+});
+
+// Gallery routes (Public)
+app.get('/api/gallery', (req, res) => {
+  try {
+    const images = getGalleryImages();
+    res.json(images);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching gallery' });
+  }
+});
+
+// Gallery routes (Protected)
+app.post('/api/admin/gallery', authenticateToken, upload.single('image'), (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: 'No file uploaded' });
+    }
+    res.json({ message: 'File uploaded successfully', file: req.file.filename });
+  } catch (error) {
+    res.status(500).json({ message: 'Error uploading file' });
+  }
+});
+
+app.delete('/api/admin/gallery/:filename', authenticateToken, (req, res) => {
+  try {
+    const success = deleteGalleryImage(req.params.filename);
+    if (success) {
+      res.json({ message: 'Image deleted successfully' });
+    } else {
+      res.status(404).json({ message: 'Image not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ message: 'Error deleting image' });
+  }
+});
 
 // API Routes
 
@@ -367,7 +455,7 @@ app.post('/api/register/diploma', async (req, res) => {
 });
 
 // Admin dashboard routes
-app.get('/api/submissions', (req, res) => {
+app.get('/api/submissions', authenticateToken, (req, res) => {
   try {
     const submissions = getSubmissions()
     res.status(200).json(submissions)
@@ -377,7 +465,7 @@ app.get('/api/submissions', (req, res) => {
   }
 });
 
-app.put('/api/submissions/:id', (req, res) => {
+app.put('/api/submissions/:id', authenticateToken, (req, res) => {
   try {
     const { id } = req.params
     const { processed } = req.body
@@ -394,7 +482,7 @@ app.put('/api/submissions/:id', (req, res) => {
   }
 });
 
-app.delete('/api/submissions/:id', (req, res) => {
+app.delete('/api/submissions/:id', authenticateToken, (req, res) => {
   try {
     const { id } = req.params
     const success = deleteSubmission(id)
