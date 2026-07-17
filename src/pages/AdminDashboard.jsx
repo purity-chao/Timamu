@@ -7,6 +7,7 @@ export default function AdminDashboard() {
   const [submissions, setSubmissions] = useState([]);
   const [gallery, setGallery] = useState([]);
   const [uploading, setUploading] = useState(false);
+  const [expandedId, setExpandedId] = useState(null);
   const navigate = useNavigate();
 
   const token = localStorage.getItem('adminToken');
@@ -216,38 +217,84 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
                   {submissions.map((sub) => (
-                    <tr key={sub.id} className={sub.processed ? 'bg-gray-50' : 'bg-white'}>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {new Date(sub.timestamp).toLocaleDateString()}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800 uppercase">
-                          {sub.type}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-gray-900">
-                        <div className="font-medium">{sub.name}</div>
-                        <div className="text-gray-500">{sub.email}</div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <button 
-                          onClick={() => handleToggleProcessed(sub.id, sub.processed)}
-                          className={`px-3 py-1 text-xs font-medium rounded-full ${
-                            sub.processed ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-                          }`}
-                        >
-                          {sub.processed ? 'Resolved' : 'Pending'}
-                        </button>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <button 
-                          onClick={() => handleDeleteSubmission(sub.id)}
-                          className="text-red-600 hover:text-red-900"
-                        >
-                          Delete
-                        </button>
-                      </td>
-                    </tr>
+                    <React.Fragment key={sub.id}>
+                      <tr className={sub.processed ? 'bg-gray-50' : 'bg-white'}>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          {new Date(sub.timestamp).toLocaleDateString()}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800 uppercase">
+                            {sub.type}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 text-sm text-gray-900">
+                          <div className="font-medium">{sub.name}</div>
+                          <div className="text-gray-500">{sub.email}</div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <button 
+                            onClick={() => handleToggleProcessed(sub.id, sub.processed)}
+                            className={`px-3 py-1 text-xs font-medium rounded-full ${
+                              sub.processed ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                            }`}
+                          >
+                            {sub.processed ? 'Resolved' : 'Pending'}
+                          </button>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-3">
+                          <button 
+                            onClick={() => setExpandedId(expandedId === sub.id ? null : sub.id)}
+                            className="text-blue-600 hover:text-blue-900"
+                          >
+                            {expandedId === sub.id ? 'Hide' : 'View'}
+                          </button>
+                          <button 
+                            onClick={() => handleDeleteSubmission(sub.id)}
+                            className="text-red-600 hover:text-red-900"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                      {expandedId === sub.id && (
+                        <tr className="bg-blue-50/50">
+                          <td colSpan="5" className="px-6 py-4">
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                              {sub.phone && (
+                                <div><span className="font-bold text-gray-700">Phone:</span> {sub.phone}</div>
+                              )}
+                              {sub.sessionType && (
+                                <div><span className="font-bold text-gray-700">Session:</span> {sub.sessionType}</div>
+                              )}
+                              {sub.preferredDate && (
+                                <div><span className="font-bold text-gray-700">Date:</span> {sub.preferredDate}</div>
+                              )}
+                              {sub.preferredTime && (
+                                <div><span className="font-bold text-gray-700">Time:</span> {sub.preferredTime}</div>
+                              )}
+                              {sub.highestEducation && (
+                                <div><span className="font-bold text-gray-700">Education:</span> {sub.highestEducation}</div>
+                              )}
+                              {sub.kcseGrade && (
+                                <div><span className="font-bold text-gray-700">KCSE:</span> {sub.kcseGrade}</div>
+                              )}
+                              {sub.studyMode && (
+                                <div><span className="font-bold text-gray-700">Study Mode:</span> {sub.studyMode}</div>
+                              )}
+                              {sub.subject && (
+                                <div><span className="font-bold text-gray-700">Subject:</span> {sub.subject}</div>
+                              )}
+                              {sub.message && (
+                                <div className="col-span-full mt-2">
+                                  <span className="font-bold text-gray-700 block mb-1">Message/Details:</span>
+                                  <p className="whitespace-pre-wrap bg-white p-3 rounded border border-blue-100">{sub.message}</p>
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </React.Fragment>
                   ))}
                   {submissions.length === 0 && (
                     <tr>

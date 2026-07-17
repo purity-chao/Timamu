@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Youtube, X } from 'lucide-react';
+import { PlayCircle, X } from 'lucide-react';
 
 export default function Gallery() {
   const [images, setImages] = useState([]);
@@ -32,12 +32,12 @@ export default function Gallery() {
           </p>
           
           <a 
-            href="https://www.youtube.com/@TimamuTrainingCenter" 
+            href="https://www.youtube.com/@TimamuTrainingCounselingCentre" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 bg-[#FF0000] text-white px-8 py-4 rounded-sm font-bold tracking-wide hover:bg-red-700 transition-colors shadow-lg"
           >
-            <Youtube className="w-6 h-6" />
+            <PlayCircle className="w-6 h-6" />
             Watch Our Videos on YouTube
           </a>
         </div>

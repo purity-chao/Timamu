@@ -146,7 +146,7 @@ app.post('/api/contact', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'lawrianmseri.m@gmail.com',
+      to: process.env.ADMIN_EMAIL || 'info@timamu.co.ke',
       subject: `New Contact Inquiry: ${subject || 'General Inquiry'}`,
       html: emailHtml
     });
@@ -223,7 +223,7 @@ app.post('/api/booking', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'lawrianmseri.m@gmail.com',
+      to: process.env.ADMIN_EMAIL || 'info@timamu.co.ke',
       subject: `New Therapy Session Booking Request`,
       html: emailHtml
     });
@@ -316,7 +316,7 @@ app.post('/api/register/certificate', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'lawrianmseri.m@gmail.com',
+      to: process.env.ADMIN_EMAIL || 'info@timamu.co.ke',
       subject: `New Certificate Program Registration`,
       html: emailHtml
     });
@@ -414,7 +414,7 @@ app.post('/api/register/diploma', async (req, res) => {
     `;
 
     const { success, error } = await sendEmail({
-      to: 'lawrianmseri.m@gmail.com',
+      to: process.env.ADMIN_EMAIL || 'info@timamu.co.ke',
       subject: `New Diploma Program Registration`,
       html: emailHtml
     });
@@ -501,7 +501,9 @@ app.delete('/api/submissions/:id', authenticateToken, (req, res) => {
 
 // Serve static files from the React app in production
 const distPath = join(__dirname, 'dist');
+const publicPath = join(__dirname, 'public');
 app.use(express.static(distPath));
+app.use('/images', express.static(join(publicPath, 'images')));
 
 // Handle React routing, return all requests to React app
 app.get('*', (req, res) => {
