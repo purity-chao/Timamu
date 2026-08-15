@@ -45,7 +45,16 @@ const BookingForm = () => {
         body: JSON.stringify(data),
       })
 
-      const result = await response.json()
+      let result;
+      const contentType = response.headers.get('content-type');
+      
+      if (contentType && contentType.includes('application/json')) {
+        result = await response.json();
+      } else {
+        throw new Error(response.status === 504 
+          ? 'Backend server is offline' 
+          : 'Received unexpected response from server');
+      }
 
       if (response.ok) {
         setSubmitStatus({ 
@@ -57,7 +66,13 @@ const BookingForm = () => {
         setSubmitStatus({ type: 'error', message: result.message || 'Failed to submit booking. Please try again.' })
       }
     } catch (error) {
-      setSubmitStatus({ type: 'error', message: 'Network error. Please check your connection and try again.' })
+      console.error("Booking error:", error);
+      setSubmitStatus({ 
+        type: 'error', 
+        message: error.message === 'Backend server is offline' 
+          ? 'The server is currently offline. Please try again later.'
+          : 'Network error. Please check your connection and try again.' 
+      })
     } finally {
       setIsSubmitting(false)
     }
